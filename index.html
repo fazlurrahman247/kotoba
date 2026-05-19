@@ -1,0 +1,1483 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>言葉 Kotoba — Minna no Nihongo I</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700&family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+    <div class="app">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+          <div class="logo-jp">言葉</div>
+          <div class="logo-en">Kotoba</div>
+          <div class="logo-sub">Minna no Nihongo I — N5</div>
+        </div>
+        <nav class="sidebar-nav">
+          <div class="nav-section">Menu</div>
+          <div class="nav-item active" onclick="showPage('vocab')">
+            <span class="icon" aria-hidden="true"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V5H6.5A2.5 2.5 0 0 0 4 7.5V19.5Z"
+                />
+                <path d="M4 7.5H20" /></svg
+            ></span>
+            Kosakata
+          </div>
+          <div class="nav-item" onclick="showPage('bunpou')">
+            <span class="icon" aria-hidden="true"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 21l16-16" />
+                <path d="M7 4h6v6" />
+                <path d="M17 14l3 3" /></svg
+            ></span>
+            Tata Bahasa
+          </div>
+          <div class="nav-item" onclick="showPage('quiz')">
+            <span class="icon" aria-hidden="true"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="6" />
+                <path d="M12 6v-2" />
+                <path d="M12 20v-2" />
+                <path d="M6 12H4" />
+                <path d="M20 12h-2" /></svg
+            ></span>
+            Kuis
+          </div>
+          <div class="nav-section" style="margin-top: 16px">Bab</div>
+        </nav>
+        <div class="chapter-list" id="chapterList"></div>
+      </aside>
+
+      <!-- MAIN -->
+      <main class="main" id="mainArea">
+        <!-- TOPBAR -->
+        <div class="topbar">
+          <button
+            class="mob-menu-btn"
+            onclick="openSidebar()"
+            aria-label="Buka menu"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <rect x="3" y="5" width="18" height="2" rx="1" />
+              <rect x="3" y="11" width="18" height="2" rx="1" />
+              <rect x="3" y="17" width="18" height="2" rx="1" />
+            </svg>
+          </button>
+          <div class="topbar-title" id="topbarTitle">
+            Kosakata — <span id="topbarChap">Semua Bab</span>
+          </div>
+          <div class="search-wrap" id="searchWrap">
+            <span class="search-icon" aria-hidden="true"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="M21 21l-4.35-4.35" /></svg
+            ></span>
+            <input
+              type="text"
+              class="search-input"
+              placeholder="Cari kata..."
+              id="searchInput"
+              oninput="filterVocab()"
+            />
+          </div>
+          <div class="toggle-row">
+            <label class="toggle">
+              <input
+                type="checkbox"
+                id="furiganaToggle"
+                checked
+                onchange="toggleFurigana()"
+              />
+              <span class="toggle-slider"></span>
+            </label>
+            <span>Furigana</span>
+            <label class="toggle">
+              <input
+                type="checkbox"
+                id="romajiToggle"
+                checked
+                onchange="toggleRomaji()"
+              />
+              <span class="toggle-slider"></span>
+            </label>
+            <span>Romaji</span>
+          </div>
+        </div>
+
+        <!-- TABS (vocab/bunpou only) -->
+        <div class="tabs" id="tabsRow">
+          <div class="tab active" onclick="switchTab('vocab')">
+            <span class="icon" aria-hidden="true"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V5H6.5A2.5 2.5 0 0 0 4 7.5V19.5Z"
+                />
+                <path d="M4 7.5H20" /></svg
+            ></span>
+            Kosakata
+          </div>
+          <div class="tab" onclick="switchTab('bunpou')">
+            <span class="icon" aria-hidden="true"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 21l16-16" />
+                <path d="M7 4h6v6" />
+                <path d="M17 14l3 3" /></svg
+            ></span>
+            Tata Bahasa
+          </div>
+          <div class="tab" onclick="switchTab('quiz')">
+            <span class="icon" aria-hidden="true"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="6" />
+                <path d="M12 6v-2" />
+                <path d="M12 20v-2" />
+                <path d="M6 12H4" />
+                <path d="M20 12h-2" /></svg
+            ></span>
+            Kuis
+          </div>
+        </div>
+
+        <!-- CONTENT AREA -->
+        <div class="content" id="contentArea"></div>
+      </main>
+    </div>
+    <div class="site-credit">
+      &copy; 2026 Fazlur Rahman. Hak Cipta Dilindungi.
+    </div>
+
+    <script src="vocab.js"></script>
+
+    <script>
+      // ============================================================
+      // DATA: Minna no Nihongo I — Bab 1 sampai 25
+      // ============================================================
+      const CHAPTERS = [
+        {
+          num: 1,
+          topic: "はじめまして (Perkenalan Diri)",
+          theme: "Perkenalan & Profil",
+        },
+        {
+          num: 2,
+          topic: "これ・それ・あれ (Ini, Itu, Anu)",
+          theme: "Benda & Kepemilikan",
+        },
+        {
+          num: 3,
+          topic: "ここ・そこ・あそこ (Di sini, Di situ, Di sana)",
+          theme: "Lokasi & Tempat",
+        },
+        {
+          num: 4,
+          topic: "今 〜時〜分です (Sekarang pukul...)",
+          theme: "Waktu & Jadwal",
+        },
+        {
+          num: 5,
+          topic: "いくらですか (Berapa harganya?)",
+          theme: "Belanja & Harga",
+        },
+        {
+          num: 6,
+          topic: "〜てください (Tolong...)",
+          theme: "Permintaan & Kata Kerja",
+        },
+        {
+          num: 7,
+          topic: "〜にあります (Ada di...)",
+          theme: "Keberadaan Benda",
+        },
+        { num: 8, topic: "〜をください (Minta...)", theme: "Memesan & Jumlah" },
+        {
+          num: 9,
+          topic: "〜に乗ります (Naik...)",
+          theme: "Transportasi & Perjalanan",
+        },
+        {
+          num: 10,
+          topic: "〜で行きます (Pergi dengan...)",
+          theme: "Cara Pergi & Tujuan",
+        },
+        {
+          num: 11,
+          topic: "〜が好きです (Suka...)",
+          theme: "Kesukaan & Kemampuan",
+        },
+        {
+          num: 12,
+          topic: "〜を食べます (Makan...)",
+          theme: "Makanan & Aktivitas Harian",
+        },
+        { num: 13, topic: "〜と〜 (Bersama...)", theme: "Kegiatan & Teman" },
+        {
+          num: 14,
+          topic: "〜ました (Sudah melakukan...)",
+          theme: "Masa Lampau",
+        },
+        {
+          num: 15,
+          topic: "〜てもいいですか (Bolehkah...?)",
+          theme: "Izin & Larangan",
+        },
+        { num: 16, topic: "〜てから (Setelah...)", theme: "Urutan Kegiatan" },
+        {
+          num: 17,
+          topic: "〜たいです (Ingin...)",
+          theme: "Keinginan & Rencana",
+        },
+        { num: 18, topic: "〜ながら (Sambil...)", theme: "Kegiatan Bersamaan" },
+        {
+          num: 19,
+          topic: "〜た方がいいです (Lebih baik...)",
+          theme: "Saran & Nasihat",
+        },
+        {
+          num: 20,
+          topic: "〜でしょう (Mungkin...)",
+          theme: "Perkiraan & Kemungkinan",
+        },
+        {
+          num: 21,
+          topic: "〜ている (Sedang...)",
+          theme: "Kegiatan Berlangsung",
+        },
+        {
+          num: 22,
+          topic: "〜に行きます (Pergi untuk...)",
+          theme: "Tujuan & Maksud",
+        },
+        {
+          num: 23,
+          topic: "〜くなります (Menjadi...)",
+          theme: "Perubahan Keadaan",
+        },
+        {
+          num: 24,
+          topic: "〜てあげます (Memberi...)",
+          theme: "Memberi & Menerima",
+        },
+        { num: 25, topic: "〜ても (Meskipun...)", theme: "Kondisi & Konsesi" },
+      ];
+
+      // Type labels
+      const TYPE_LABELS = {
+        meishi: "Kata Benda",
+        doushi: "Kata Kerja",
+        keiyoushi: "Kata Sifat",
+        fukushi: "Kata Keterangan",
+        "sono-ta": "Lainnya",
+        hyougen: "Ekspresi",
+      };
+
+      // ============================================================
+      // GRAMMAR DATA (Bunpou)
+      // ============================================================
+      const BUNPOU = [
+        {
+          ch: 1,
+          num: "1-1",
+          title: "Xはです/ではありません",
+          pattern: "X は Y です / X は Y ではありません",
+          meaning:
+            "Kalimat dasar: 'X adalah Y' / 'X bukan Y'. Partikel は (wa) menandai topik kalimat.",
+          ex: [
+            {
+              jp: "わたしは<ruby>学生<rt>がくせい</rt></ruby>です。",
+              id: "Saya adalah mahasiswa.",
+            },
+            {
+              jp: "これは<ruby>本<rt>ほん</rt></ruby>ではありません。",
+              id: "Ini bukan buku.",
+            },
+          ],
+        },
+        {
+          ch: 1,
+          num: "1-2",
+          title: "Xはですか？",
+          pattern: "X は Y ですか？",
+          meaning:
+            "Kalimat tanya. Tambahkan か di akhir kalimat. Intonasi naik di akhir.",
+          ex: [
+            {
+              jp: "あなたは<ruby>学生<rt>がくせい</rt></ruby>ですか。",
+              id: "Apakah Anda mahasiswa?",
+            },
+            {
+              jp: "はい、<ruby>学生<rt>がくせい</rt></ruby>です。",
+              id: "Ya, (saya) mahasiswa.",
+            },
+          ],
+        },
+        {
+          ch: 2,
+          num: "2-1",
+          title: "これ/それ/あれ は Nです",
+          pattern: "これ / それ / あれ は N です",
+          meaning:
+            "Kata penunjuk: これ (ini, dekat pembicara), それ (itu, dekat pendengar), あれ (itu, jauh dari keduanya).",
+          ex: [
+            {
+              jp: "これは<ruby>辞書<rt>じしょ</rt></ruby>です。",
+              id: "Ini adalah kamus.",
+            },
+            {
+              jp: "あれは<ruby>何<rt>なん</rt></ruby>ですか。",
+              id: "Itu apa?",
+            },
+          ],
+        },
+        {
+          ch: 2,
+          num: "2-2",
+          title: "NのN (kepemilikan)",
+          pattern: "N₁ の N₂",
+          meaning:
+            "Partikel の menghubungkan dua kata benda, menyatakan kepemilikan atau hubungan.",
+          ex: [
+            {
+              jp: "これはわたしの<ruby>本<rt>ほん</rt></ruby>です。",
+              id: "Ini adalah buku saya.",
+            },
+            {
+              jp: "マリアさんのかばんはどれですか。",
+              id: "Mana yang tas Maria?",
+            },
+          ],
+        },
+        {
+          ch: 3,
+          num: "3-1",
+          title: "ここ/そこ/あそこ は N です",
+          pattern: "ここ / そこ / あそこ は N です",
+          meaning:
+            "Kata tunjuk lokasi: ここ (di sini), そこ (di situ), あそこ (di sana).",
+          ex: [
+            {
+              jp: "ここは<ruby>会議室<rt>かいぎしつ</rt></ruby>です。",
+              id: "Di sini adalah ruang rapat.",
+            },
+            { jp: "トイレはどこですか。", id: "Di mana toilet?" },
+          ],
+        },
+        {
+          ch: 3,
+          num: "3-2",
+          title: "Nは どこですか",
+          pattern: "N は どこ ですか",
+          meaning: "Menanyakan lokasi suatu tempat atau benda.",
+          ex: [
+            { jp: "エレベーターはどこですか。", id: "Di mana lift?" },
+            { jp: "あそこです。", id: "Di sana." },
+          ],
+        },
+        {
+          ch: 4,
+          num: "4-1",
+          title: "今 〜時〜分です",
+          pattern: "今 〜じ 〜ふん です",
+          meaning:
+            "Menyatakan waktu sekarang. じ = jam, ふん/ぷん = menit, はん = setengah.",
+          ex: [
+            {
+              jp: "<ruby>今<rt>いま</rt></ruby>3<ruby>時<rt>じ</rt></ruby>です。",
+              id: "Sekarang pukul 3.",
+            },
+            {
+              jp: "<ruby>今<rt>いま</rt></ruby>9<ruby>時<rt>じ</rt></ruby>30<ruby>分<rt>ぷん</rt></ruby>です。",
+              id: "Sekarang pukul 9:30.",
+            },
+          ],
+        },
+        {
+          ch: 4,
+          num: "4-2",
+          title: "から〜まで",
+          pattern: "N（時間） から N（時間） まで",
+          meaning: "Menyatakan rentang waktu: 'dari ... sampai ...'",
+          ex: [
+            {
+              jp: "<ruby>授業<rt>じゅぎょう</rt></ruby>は9<ruby>時<rt>じ</rt></ruby>から<ruby>午後<rt>ごご</rt></ruby>3<ruby>時<rt>じ</rt></ruby>までです。",
+              id: "Kelas dari pukul 9 sampai pukul 3 siang.",
+            },
+          ],
+        },
+        {
+          ch: 5,
+          num: "5-1",
+          title: "いくらですか",
+          pattern: "N は いくら ですか",
+          meaning:
+            "Menanyakan harga. Jawaban menggunakan satuan 円 (en = yen).",
+          ex: [
+            { jp: "このりんごはいくらですか。", id: "Berapa harga apel ini?" },
+            { jp: "200<ruby>円<rt>えん</rt></ruby>です。", id: "200 yen." },
+          ],
+        },
+        {
+          ch: 6,
+          num: "6-1",
+          title: "〜ます / 〜ません",
+          pattern: "Vます / Vません",
+          meaning:
+            "Bentuk dasar kata kerja sopan: ます (positif), ません (negatif). Menyatakan kebiasaan atau kebenaran umum.",
+          ex: [
+            {
+              jp: "わたしは<ruby>毎日<rt>まいにち</rt></ruby><ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>します。",
+              id: "Saya belajar bahasa Jepang setiap hari.",
+            },
+            { jp: "コーヒーをのみません。", id: "(Saya) tidak minum kopi." },
+          ],
+        },
+        {
+          ch: 7,
+          num: "7-1",
+          title: "N に あります / います",
+          pattern: "N（場所）に N（物/人）が あります / います",
+          meaning:
+            "あります untuk benda mati, います untuk makhluk hidup. Menyatakan keberadaan.",
+          ex: [
+            {
+              jp: "つくえの<ruby>上<rt>うえ</rt></ruby>に<ruby>本<rt>ほん</rt></ruby>があります。",
+              id: "Di atas meja ada buku.",
+            },
+            {
+              jp: "こうえんに<ruby>子供<rt>こども</rt></ruby>がいます。",
+              id: "Di taman ada anak-anak.",
+            },
+          ],
+        },
+        {
+          ch: 8,
+          num: "8-1",
+          title: "〜を〜ます (kata kerja transitif)",
+          pattern: "N（対象）を V ます",
+          meaning: "Partikel を menandai objek yang dikenai kata kerja.",
+          ex: [
+            { jp: "ジュースをのみます。", id: "(Saya) minum jus." },
+            { jp: "えいがをみます。", id: "(Saya) menonton film." },
+          ],
+        },
+        {
+          ch: 9,
+          num: "9-1",
+          title: "〜に のります",
+          pattern: "N（交通機関）に のります",
+          meaning: "Menyatakan naik kendaraan menggunakan partikel に.",
+          ex: [
+            { jp: "でんしゃにのります。", id: "(Saya) naik kereta." },
+            { jp: "バスにのりかえます。", id: "(Saya) ganti bus." },
+          ],
+        },
+        {
+          ch: 10,
+          num: "10-1",
+          title: "〜へ / に いきます・きます・かえります",
+          pattern: "N（場所）へ / に いきます / きます / かえります",
+          meaning:
+            "Partikel へ atau に menunjukkan arah tujuan bersama kata kerja pergi/datang/pulang.",
+          ex: [
+            { jp: "がっこうへ/にいきます。", id: "(Saya) pergi ke sekolah." },
+            { jp: "いえにかえります。", id: "(Saya) pulang ke rumah." },
+          ],
+        },
+        {
+          ch: 10,
+          num: "10-2",
+          title: "〜で いきます (cara pergi)",
+          pattern: "N（交通機関）で いきます",
+          meaning: "Partikel で menunjukkan alat atau cara melakukan sesuatu.",
+          ex: [
+            { jp: "バスできます。", id: "(Saya) datang dengan bus." },
+            { jp: "でんしゃでいきます。", id: "(Saya) pergi dengan kereta." },
+          ],
+        },
+        {
+          ch: 11,
+          num: "11-1",
+          title: "〜が すきです / きらいです",
+          pattern: "N が すきです / きらいです / じょうずです / へたです",
+          meaning:
+            "Menyatakan kesukaan, ketidaksukaan, atau kemampuan. Topik menggunakan は, objek menggunakan が.",
+          ex: [
+            { jp: "わたしはサッカーがすきです。", id: "Saya suka sepak bola." },
+            { jp: "りょうりがじょうずです。", id: "(Dia) pandai memasak." },
+          ],
+        },
+        {
+          ch: 12,
+          num: "12-1",
+          title: "〜に あげます / もらいます",
+          pattern:
+            "N（人）に N（物）を あげます / N（人）に N（物）を もらいます",
+          meaning:
+            "あげます = memberi (kepada orang lain), もらいます = menerima (dari orang lain).",
+          ex: [
+            {
+              jp: "ともだちにプレゼントをあげます。",
+              id: "(Saya) memberi hadiah kepada teman.",
+            },
+            {
+              jp: "せんせいにほんをもらいました。",
+              id: "(Saya) menerima buku dari guru.",
+            },
+          ],
+        },
+        {
+          ch: 13,
+          num: "13-1",
+          title: "〜て形 (Te-form) — sambungan kalimat",
+          pattern: "V₁て / V₁で、V₂ます",
+          meaning:
+            "Bentuk て menghubungkan dua atau lebih kegiatan secara berurutan.",
+          ex: [
+            {
+              jp: "スーパーへいって、たまごをかいます。",
+              id: "(Saya) pergi ke supermarket, lalu membeli telur.",
+            },
+            {
+              jp: "シャワーをあびて、ごはんをたべます。",
+              id: "(Saya) mandi shower, lalu makan.",
+            },
+          ],
+        },
+        {
+          ch: 14,
+          num: "14-1",
+          title: "〜ました / ませんでした (lampau)",
+          pattern: "Vました / Vませんでした",
+          meaning:
+            "Bentuk lampau sopan. ました (lampau positif), ませんでした (lampau negatif).",
+          ex: [
+            {
+              jp: "きのうえいがをみました。",
+              id: "Kemarin (saya) menonton film.",
+            },
+            { jp: "べんきょうしませんでした。", id: "(Saya) tidak belajar." },
+          ],
+        },
+        {
+          ch: 15,
+          num: "15-1",
+          title: "〜てください",
+          pattern: "Vて ください",
+          meaning:
+            "Bentuk perintah sopan: 'tolong lakukan...'. Digunakan untuk permintaan.",
+          ex: [
+            { jp: "ここにすわってください。", id: "Tolong duduk di sini." },
+            { jp: "まどをあけてください。", id: "Tolong buka jendelanya." },
+          ],
+        },
+        {
+          ch: 15,
+          num: "15-2",
+          title: "〜てもいいですか",
+          pattern: "Vて も いいですか",
+          meaning:
+            "Meminta izin: 'Bolehkah saya...?' Jawaban boleh: ええ、どうぞ / Tidak boleh: いいえ、〜てはいけません.",
+          ex: [
+            {
+              jp: "しゃしんをとってもいいですか。",
+              id: "Bolehkah saya memotret?",
+            },
+            {
+              jp: "ここにすわってもいいですか。",
+              id: "Bolehkah saya duduk di sini?",
+            },
+          ],
+        },
+        {
+          ch: 16,
+          num: "16-1",
+          title: "〜てから",
+          pattern: "V₁てから、V₂ます",
+          meaning:
+            "Urutan kegiatan: 'setelah melakukan V₁, melakukan V₂'. V₁ harus selesai sebelum V₂.",
+          ex: [
+            {
+              jp: "シャワーをあびてから、ごはんをたべます。",
+              id: "Setelah mandi shower, (saya) makan.",
+            },
+            {
+              jp: "しゅくだいをしてから、テレビをみます。",
+              id: "Setelah mengerjakan PR, (saya) menonton TV.",
+            },
+          ],
+        },
+        {
+          ch: 17,
+          num: "17-1",
+          title: "〜たいです",
+          pattern: "Vたい です / Vたくないです",
+          meaning:
+            "Menyatakan keinginan pembicara: 'ingin melakukan...'. Bentuk negatif: たくないです.",
+          ex: [
+            {
+              jp: "にほんにいきたいです。",
+              id: "(Saya) ingin pergi ke Jepang.",
+            },
+            {
+              jp: "なにもたべたくないです。",
+              id: "(Saya) tidak ingin makan apa pun.",
+            },
+          ],
+        },
+        {
+          ch: 18,
+          num: "18-1",
+          title: "〜ながら",
+          pattern: "V₁ながら V₂ます",
+          meaning:
+            "Melakukan dua kegiatan secara bersamaan: 'sambil melakukan V₁, melakukan V₂'. Subjek harus sama.",
+          ex: [
+            {
+              jp: "おんがくをきながら、べんきょうします。",
+              id: "(Saya) belajar sambil mendengarkan musik.",
+            },
+            {
+              jp: "あるきながら、スマホをみないでください。",
+              id: "Jangan melihat HP sambil berjalan.",
+            },
+          ],
+        },
+        {
+          ch: 19,
+          num: "19-1",
+          title: "〜た方がいいです",
+          pattern: "Vた ほうが いいです / Vない ほうが いいです",
+          meaning:
+            "Memberikan saran: 'lebih baik melakukan...' (positif) atau 'lebih baik tidak melakukan...' (negatif).",
+          ex: [
+            {
+              jp: "くすりをのんだほうがいいです。",
+              id: "Lebih baik minum obat.",
+            },
+            {
+              jp: "たばこをすわないほうがいいです。",
+              id: "Lebih baik tidak merokok.",
+            },
+          ],
+        },
+        {
+          ch: 20,
+          num: "20-1",
+          title: "〜でしょう",
+          pattern: "A/N/V でしょう",
+          meaning:
+            "Menyatakan perkiraan atau prediksi: 'mungkin...', 'sepertinya...'. Lebih sopan dari だろう.",
+          ex: [
+            { jp: "あしたはあめでしょう。", id: "Besok mungkin hujan." },
+            {
+              jp: "かれはつかれているでしょう。",
+              id: "Dia mungkin kelelahan.",
+            },
+          ],
+        },
+        {
+          ch: 21,
+          num: "21-1",
+          title: "〜ています",
+          pattern: "Vて います",
+          meaning:
+            "1) Kegiatan yang sedang berlangsung: 'sedang...'. 2) Keadaan hasil dari suatu kegiatan.",
+          ex: [
+            {
+              jp: "いまにほんごをべんきょうしています。",
+              id: "Sekarang (saya) sedang belajar bahasa Jepang.",
+            },
+            {
+              jp: "かれはけっこんしています。",
+              id: "Dia sudah menikah (= dalam keadaan menikah).",
+            },
+          ],
+        },
+        {
+          ch: 22,
+          num: "22-1",
+          title: "〜に いきます (tujuan pergi)",
+          pattern: "V(masu-stem)に いきます / きます / かえります",
+          meaning:
+            "Menyatakan tujuan atau maksud pergi/datang: 'pergi untuk melakukan...'",
+          ex: [
+            {
+              jp: "えいがをみにいきます。",
+              id: "(Saya) pergi untuk menonton film.",
+            },
+            {
+              jp: "かいものをしにきました。",
+              id: "(Saya) datang untuk berbelanja.",
+            },
+          ],
+        },
+        {
+          ch: 23,
+          num: "23-1",
+          title: "〜くなります / 〜になります",
+          pattern: "Adj-i → 〜くなります / Adj-na/N → 〜になります",
+          meaning:
+            "Menyatakan perubahan keadaan: 'menjadi...'. Kata sifat-i berubah dengan くなります, kata sifat-na/kata benda dengan になります.",
+          ex: [
+            { jp: "さむくなりました。", id: "(Cuaca) menjadi dingin." },
+            {
+              jp: "にほんごがじょうずになりたいです。",
+              id: "(Saya) ingin menjadi pandai berbahasa Jepang.",
+            },
+          ],
+        },
+        {
+          ch: 24,
+          num: "24-1",
+          title: "〜てあげます / もらいます / くれます",
+          pattern: "V₁て あげます / もらいます / くれます",
+          meaning:
+            "Menyatakan tindakan memberi/menerima jasa. あげます=memberi, もらいます=menerima, くれます=orang lain memberi ke saya.",
+          ex: [
+            {
+              jp: "ともだちにほんをかしてあげました。",
+              id: "(Saya) meminjamkan buku kepada teman.",
+            },
+            {
+              jp: "せんせいにおしえてもらいました。",
+              id: "(Saya) diajar oleh guru (= menerima pengajaran dari guru).",
+            },
+          ],
+        },
+        {
+          ch: 25,
+          num: "25-1",
+          title: "〜ても / 〜なくても",
+          pattern: "Vて も / Vなくて も",
+          meaning:
+            "Menyatakan konsesi atau kondisi: 'meskipun...' / 'meskipun tidak...'",
+          ex: [
+            {
+              jp: "あめがふってもいきます。",
+              id: "Meskipun hujan, (saya) tetap pergi.",
+            },
+            {
+              jp: "たべなくてもいいです。",
+              id: "Tidak perlu makan / meskipun tidak makan tidak apa-apa.",
+            },
+          ],
+        },
+        {
+          ch: 25,
+          num: "25-2",
+          title: "〜てもいいです / 〜てはいけません",
+          pattern: "Vて も いいです / Vて は いけません",
+          meaning: "Menyatakan izin atau larangan secara tegas.",
+          ex: [
+            {
+              jp: "ここでたばこをすってはいけません。",
+              id: "Dilarang merokok di sini.",
+            },
+            { jp: "しゃしんをとってもいいです。", id: "Boleh memotret." },
+          ],
+        },
+      ];
+
+      // ============================================================
+      // STATE
+      // ============================================================
+      let currentPage = "vocab";
+      let currentChapter = 0; // 0 = all
+      let currentTab = "vocab";
+      let showFurigana = true;
+      let showRomaji = true;
+      let typeFilter = "all";
+      let searchTerm = "";
+      let useSpacedRepetition = true;
+      let srData = {};
+
+      // Quiz state
+      let quizMode = "chapter"; // 'chapter' or 'cumulative'
+      let quizChapter = 1;
+      let quizItemCount = 10;
+      let quizItems = [];
+      let quizIndex = 0;
+      let quizScore = 0;
+      let quizAnswered = false;
+
+      // ============================================================
+      // INIT
+      // ============================================================
+      function init() {
+        buildChapterList();
+        loadSpacedRepetitionData();
+        renderContent();
+      }
+
+      function buildChapterList() {
+        const el = document.getElementById("chapterList");
+        let html =
+          '<div class="chapter-item ' +
+          (currentChapter === 0 ? "active" : "") +
+          '" onclick="selectChapter(0)"><span class="chapter-num">ALL</span><span>Semua Bab</span></div>';
+        CHAPTERS.forEach((c) => {
+          html += `<div class="chapter-item ${currentChapter === c.num ? "active" : ""}" onclick="selectChapter(${c.num})">
+          <span class="chapter-num">${String(c.num).padStart(2, "0")}</span>
+          <span>Bab ${c.num}</span>
+        </div>`;
+        });
+        el.innerHTML = html;
+      }
+
+      function selectChapter(num) {
+        currentChapter = num;
+        buildChapterList();
+        document.getElementById("topbarChap").textContent =
+          num === 0 ? "Semua Bab" : "Bab " + num;
+        filterVocab();
+        renderContent();
+      }
+
+      function showPage(page) {
+        currentPage = page;
+        currentTab = page;
+        // update nav items
+        document
+          .querySelectorAll(".nav-item")
+          .forEach((el) => el.classList.remove("active"));
+        event.currentTarget.classList.add("active");
+        // update tabs
+        document
+          .querySelectorAll(".tab")
+          .forEach((t) => t.classList.remove("active"));
+        document.querySelectorAll(".tab").forEach((t) => {
+          if (
+            t.textContent.includes(
+              page === "vocab"
+                ? "Kosakata"
+                : page === "bunpou"
+                  ? "Bahasa"
+                  : "Kuis",
+            )
+          )
+            t.classList.add("active");
+        });
+        renderContent();
+      }
+
+      function switchTab(tab) {
+        currentTab = tab;
+        currentPage = tab;
+        document
+          .querySelectorAll(".tab")
+          .forEach((t) => t.classList.remove("active"));
+        document.querySelectorAll(".tab").forEach((t) => {
+          if (
+            (tab === "vocab" && t.textContent.includes("Kosakata")) ||
+            (tab === "bunpou" && t.textContent.includes("Bahasa")) ||
+            (tab === "quiz" && t.textContent.includes("Kuis"))
+          )
+            t.classList.add("active");
+        });
+        renderContent();
+      }
+
+      function renderContent() {
+        const area = document.getElementById("contentArea");
+        const searchWrap = document.getElementById("searchWrap");
+        if (currentTab === "vocab") {
+          searchWrap.style.display = "";
+          area.innerHTML = renderVocab();
+        } else if (currentTab === "bunpou") {
+          searchWrap.style.display = "none";
+          area.innerHTML = renderBunpou();
+        } else {
+          searchWrap.style.display = "none";
+          area.innerHTML = renderQuiz();
+        }
+        applyFurigana();
+        applyRomaji();
+      }
+
+      // ============================================================
+      // VOCAB
+      // ============================================================
+      function getVocab() {
+        let data = VOCAB_RAW;
+        if (currentChapter > 0)
+          data = data.filter((v) => v.ch === currentChapter);
+        if (typeFilter !== "all")
+          data = data.filter((v) => v.type === typeFilter);
+        if (searchTerm) {
+          const s = searchTerm.toLowerCase();
+          data = data.filter(
+            (v) =>
+              v.jp.includes(s) ||
+              v.kanji.includes(s) ||
+              v.id.toLowerCase().includes(s) ||
+              v.roma.includes(s),
+          );
+        }
+        return data;
+      }
+
+      function renderVocab() {
+        const data = getVocab();
+        // Stats
+        const total = VOCAB_RAW.filter(
+          (v) => currentChapter === 0 || v.ch === currentChapter,
+        ).length;
+        const doushi = VOCAB_RAW.filter(
+          (v) =>
+            (currentChapter === 0 || v.ch === currentChapter) &&
+            v.type === "doushi",
+        ).length;
+        const meishi = VOCAB_RAW.filter(
+          (v) =>
+            (currentChapter === 0 || v.ch === currentChapter) &&
+            v.type === "meishi",
+        ).length;
+        const keiyou = VOCAB_RAW.filter(
+          (v) =>
+            (currentChapter === 0 || v.ch === currentChapter) &&
+            v.type === "keiyoushi",
+        ).length;
+
+        const types = [
+          "all",
+          "meishi",
+          "doushi",
+          "keiyoushi",
+          "fukushi",
+          "hyougen",
+          "sono-ta",
+        ];
+        const typeNames = {
+          all: "Semua",
+          meishi: "Kata Benda",
+          doushi: "Kata Kerja",
+          keiyoushi: "Kata Sifat",
+          fukushi: "Ket.",
+          hyougen: "Ekspresi",
+          "sono-ta": "Lainnya",
+        };
+
+        let html = `<div class="vocab-stats fade-in">
+        <div class="stat-card s1"><div class="stat-num">${total}</div><div class="stat-label">Total Kata</div></div>
+        <div class="stat-card s2"><div class="stat-num">${meishi}</div><div class="stat-label">Kata Benda</div></div>
+        <div class="stat-card s3"><div class="stat-num">${doushi}</div><div class="stat-label">Kata Kerja</div></div>
+        <div class="stat-card s4"><div class="stat-num">${keiyou}</div><div class="stat-label">Kata Sifat</div></div>
+      </div>`;
+
+        html += '<div class="filter-row">';
+        types.forEach((t) => {
+          html += `<button class="filter-btn ${typeFilter === t ? "active" : ""}" onclick="setTypeFilter('${t}')">${typeNames[t]}</button>`;
+        });
+        html += "</div>";
+
+        if (data.length === 0) {
+          return (
+            html +
+            '<div class="empty"><div class="empty-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div><div class="empty-text">Tidak ada kata yang ditemukan.</div></div>'
+          );
+        }
+
+        html += '<div class="vocab-grid fade-in" id="vocabGrid">';
+        data.forEach((v) => {
+          const badge = `<span class="vocab-type-badge badge-${v.type}">${TYPE_LABELS[v.type] || v.type}</span>`;
+          const kanjiHtml = renderKanji(v.kanji, v.jp);
+          html += `<div class="vocab-card ${v.type}">
+          ${badge}
+          <div class="vocab-kanji noto">${kanjiHtml}</div>
+          <div class="vocab-romaji">${v.roma}</div>
+          <div class="vocab-meaning">${v.id}</div>
+          <div style="position:absolute;bottom:10px;right:12px;font-size:10px;color:var(--text3);font-family:'DM Mono',monospace;">第${v.ch}課</div>
+        </div>`;
+        });
+        html += "</div>";
+        return html;
+      }
+
+      function renderKanji(kanji, reading) {
+        // If kanji == reading (no kanji), just return
+        if (kanji === reading) return `<span class="noto">${kanji}</span>`;
+        // Simple furigana: try to put furigana on whole word
+        return `<ruby class="noto">${kanji}<rt>${reading}</rt></ruby>`;
+      }
+
+      function setTypeFilter(t) {
+        typeFilter = t;
+        renderContent();
+      }
+
+      function filterVocab() {
+        searchTerm = document.getElementById("searchInput").value;
+        renderContent();
+      }
+
+      function toggleFurigana() {
+        showFurigana = document.getElementById("furiganaToggle").checked;
+        applyFurigana();
+      }
+
+      function toggleRomaji() {
+        showRomaji = document.getElementById("romajiToggle").checked;
+        applyRomaji();
+      }
+
+      function applyFurigana() {
+        const body = document.body;
+        if (showFurigana) {
+          body.classList.remove("hide-furigana");
+        } else {
+          body.classList.add("hide-furigana");
+        }
+      }
+
+      function applyRomaji() {
+        const body = document.body;
+        if (showRomaji) {
+          body.classList.remove("hide-romaji");
+        } else {
+          body.classList.add("hide-romaji");
+        }
+      }
+
+      // ============================================================
+      // BUNPOU
+      // ============================================================
+      function renderBunpou() {
+        let data = BUNPOU;
+        if (currentChapter > 0)
+          data = data.filter((b) => b.ch === currentChapter);
+
+        if (data.length === 0)
+          return '<div class="empty"><div class="empty-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l17-14"/><path d="M3 7h7"/><path d="M13 13l8-8"/></svg></div><div class="empty-text">Pilih bab untuk melihat tata bahasa.</div></div>';
+
+        let lastCh = -1;
+        let html = '<div class="bunpou-list fade-in">';
+        data.forEach((b) => {
+          if (b.ch !== lastCh) {
+            const chInfo = CHAPTERS.find((c) => c.num === b.ch);
+            html += `<div class="section-title" style="margin-top:${lastCh === -1 ? "0" : "20px"}">第${b.ch}課 — ${chInfo ? chInfo.topic : ""}</div>`;
+            lastCh = b.ch;
+          }
+          html += `<div class="bunpou-card">
+          <div class="bunpou-num">文法 ${b.num}</div>
+          <div class="bunpou-title noto">${b.title}</div>
+          <div class="bunpou-pattern">${b.pattern}</div>
+          <div class="bunpou-meaning">${b.meaning}</div>
+          ${b.ex
+            .map(
+              (e) => `<div class="bunpou-ex">
+            <div class="bunpou-ex-jp noto">${e.jp}</div>
+            <div class="bunpou-ex-id">→ ${e.id}</div>
+          </div>`,
+            )
+            .join("")}
+        </div>`;
+        });
+        html += "</div>";
+        return html;
+      }
+
+      // ============================================================
+      // QUIZ
+      // ============================================================
+      function startQuiz() {
+        const modeEl = document.getElementById("quizModeSelect");
+        const chapEl = document.getElementById("quizChapSelect");
+        const countEl = document.getElementById("quizCountRange");
+        quizMode = modeEl ? modeEl.value : "chapter";
+        quizChapter = chapEl ? parseInt(chapEl.value) : 1;
+        quizItemCount = countEl ? parseInt(countEl.value, 10) : 10;
+
+        let pool;
+        if (quizMode === "cumulative") {
+          pool = VOCAB_RAW.filter(
+            (v) =>
+              v.ch <= quizChapter &&
+              v.type !== "hyougen" &&
+              v.type !== "sono-ta",
+          );
+        } else {
+          pool = VOCAB_RAW.filter(
+            (v) =>
+              v.ch === quizChapter &&
+              v.type !== "hyougen" &&
+              v.type !== "sono-ta",
+          );
+        }
+
+        const maxItems = pool.length;
+        const selectedCount = Math.min(Math.max(quizItemCount, 1), maxItems);
+
+        if (useSpacedRepetition) {
+          // Prioritize items with higher weight (items often answered wrong)
+          const weighted = pool
+            .map((item) => ({ item, weight: getSpacedRepetitionWeight(item) }))
+            .sort((a, b) => b.weight - a.weight || Math.random() - 0.5);
+          const prioritized = weighted
+            .filter((w) => w.weight > 0)
+            .map((w) => w.item);
+          const rest = shuffle(
+            weighted.filter((w) => w.weight === 0).map((w) => w.item),
+          );
+          pool = prioritized.slice(0, selectedCount);
+          if (pool.length < selectedCount)
+            pool = pool.concat(rest.slice(0, selectedCount - pool.length));
+          // small shuffle to avoid strict ordering
+          pool = shuffle(pool);
+        } else {
+          // Shuffle
+          pool = shuffle([...pool]).slice(0, selectedCount);
+        }
+        quizItems = pool;
+        quizIndex = 0;
+        quizScore = 0;
+        quizAnswered = false;
+        renderContent();
+      }
+
+      function shuffle(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      // Spaced Repetition data helpers
+      function loadSpacedRepetitionData() {
+        try {
+          const raw = localStorage.getItem("kotobaSrData");
+          srData = raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          srData = {};
+        }
+      }
+
+      function saveSpacedRepetitionData() {
+        try {
+          localStorage.setItem("kotobaSrData", JSON.stringify(srData));
+        } catch (e) {
+          // ignore
+        }
+      }
+
+      function getSpacedRepetitionWeight(item) {
+        const entry = srData[item.id] || { wrong: 0, correct: 0 };
+        // simple weight: more wrongs and fewer corrects => higher weight
+        return Math.max(entry.wrong - Math.floor(entry.correct / 2), 0);
+      }
+
+      function toggleSpacedRepetition() {
+        const el = document.getElementById("spacedRepetitionToggle");
+        useSpacedRepetition = el ? el.checked : useSpacedRepetition;
+      }
+
+      function getWrongChoices(correct, count = 3) {
+        const pool = VOCAB_RAW.filter(
+          (v) =>
+            v.id !== correct.id && v.type !== "hyougen" && v.type !== "sono-ta",
+        );
+        return shuffle(pool)
+          .slice(0, count)
+          .map((v) => v.id);
+      }
+
+      function getQuizPool(chapter = quizChapter, mode = quizMode) {
+        if (mode === "cumulative") {
+          return VOCAB_RAW.filter(
+            (v) =>
+              v.ch <= chapter && v.type !== "hyougen" && v.type !== "sono-ta",
+          );
+        }
+        return VOCAB_RAW.filter(
+          (v) =>
+            v.ch === chapter && v.type !== "hyougen" && v.type !== "sono-ta",
+        );
+      }
+
+      function updateQuizCountRange() {
+        const modeEl = document.getElementById("quizModeSelect");
+        const chapEl = document.getElementById("quizChapSelect");
+        const rangeEl = document.getElementById("quizCountRange");
+        const labelEl = document.getElementById("quizCountLabel");
+        if (!modeEl || !chapEl || !rangeEl || !labelEl) return;
+
+        const mode = modeEl.value;
+        const chapter = parseInt(chapEl.value, 10);
+        const pool = getQuizPool(chapter, mode);
+        const maxItems = Math.max(1, pool.length);
+        const minItems = maxItems >= 5 ? 5 : 1;
+
+        rangeEl.max = maxItems;
+        rangeEl.min = minItems;
+        if (parseInt(rangeEl.value, 10) > maxItems) {
+          rangeEl.value = maxItems;
+        }
+        if (parseInt(rangeEl.value, 10) < minItems) {
+          rangeEl.value = minItems;
+        }
+
+        labelEl.textContent = `${rangeEl.value} soal (maks ${maxItems})`;
+      }
+
+      function updateQuizCountLabel(el) {
+        const labelEl = document.getElementById("quizCountLabel");
+        if (!labelEl) return;
+        labelEl.textContent = `${el.value} soal (maks ${el.max})`;
+      }
+
+      function renderQuiz() {
+        if (quizItems.length === 0) {
+          // Config screen
+          return renderQuizConfig();
+        }
+        if (quizIndex >= quizItems.length) {
+          return renderQuizScore();
+        }
+        return renderQuizQuestion();
+      }
+
+      function renderQuizConfig() {
+        let chapOptions = CHAPTERS.map(
+          (c) =>
+            `<option value="${c.num}"${quizChapter === c.num ? " selected" : ""}>Bab ${c.num} — ${c.theme}</option>`,
+        ).join("");
+        const pool = getQuizPool(quizChapter, quizMode);
+        const maxItems = pool.length;
+        const minItems = maxItems >= 5 ? 5 : 1;
+        const countValue = Math.min(
+          Math.max(quizItemCount, minItems),
+          maxItems,
+        );
+        return `<div class="quiz-wrap fade-in">
+        <div class="quiz-config">
+          <div class="quiz-config-title"><span class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15 1.65 1.65 0 0 0 3 13.6H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6V4a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9H20a2 2 0 1 1 0 4h-.09A1.65 1.65 0 0 0 18.85 15z"/></svg></span> Pengaturan Kuis</div>
+          <div class="config-row">
+            <span class="config-label">Mode Kuis</span>
+            <select class="config-select" id="quizModeSelect" onchange="updateQuizCountRange()">
+              <option value="chapter"${quizMode === "chapter" ? " selected" : ""}>Per Bab</option>
+              <option value="cumulative"${quizMode === "cumulative" ? " selected" : ""}>Kumulatif (Bab 1 s/d Bab dipilih)</option>
+            </select>
+          </div>
+          <div class="config-row">
+            <span class="config-label">Pilih Bab</span>
+            <select class="config-select" id="quizChapSelect" onchange="updateQuizCountRange()">${chapOptions}</select>
+          </div>
+          <div class="config-row" style="flex-direction:column;align-items:flex-start;gap:8px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;">
+              <span class="config-label">Jumlah Soal</span>
+              <span id="quizCountLabel" style="font-size:13px;color:var(--text3);">${countValue} soal (maks ${maxItems})</span>
+            </div>
+            <input type="range" class="config-range" id="quizCountRange" min="${minItems}" max="${maxItems}" value="${countValue}" oninput="updateQuizCountLabel(this)" />
+          </div>
+          <div style="margin-top:8px;font-size:12.5px;color:var(--text3)">Pilih jumlah soal dari minimal ${minItems} sampai semua soal di bab terpilih (${maxItems}).</div>
+          <div class="config-row">
+            <span class="config-label">Spaced Repetition</span>
+            <label style="display:flex;align-items:center;gap:8px;">
+              <input type="checkbox" id="spacedRepetitionToggle" onchange="toggleSpacedRepetition()" ${useSpacedRepetition ? "checked" : ""} />
+              <span style="font-size:13px;color:var(--text3)">Prioritaskan kata yang sering salah</span>
+            </label>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;padding:14px;font-size:15px" onclick="startQuiz()"><span class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l2 2"/></svg></span> Mulai Kuis</button>
+      </div>`;
+      }
+
+      function renderQuizQuestion() {
+        const item = quizItems[quizIndex];
+        const wrongs = getWrongChoices(item, 3);
+        const choices = shuffle([item.id, ...wrongs]);
+        const progress = Math.round((quizIndex / quizItems.length) * 100);
+
+        let choicesHtml = choices
+          .map(
+            (c, i) =>
+              `<button class="choice-btn" id="choice-${i}" onclick="answerQuiz('${escapeQ(c)}','${escapeQ(item.id)}')">${c}</button>`,
+          )
+          .join("");
+
+        const chInfo = CHAPTERS.find((c) => c.num === item.ch);
+        return `<div class="quiz-wrap fade-in">
+        <div class="quiz-progress">
+          <div class="progress-text">Soal ${quizIndex + 1} dari ${quizItems.length} — Skor: ${quizScore}</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${progress}%"></div></div>
+        </div>
+        <div class="quiz-card">
+          <div class="quiz-chapter-tag">第${item.ch}課 • ${chInfo ? chInfo.theme : ""}</div>
+          <div class="quiz-question noto">${item.kanji !== item.jp ? `<ruby>${item.kanji}<rt>${item.jp}</rt></ruby>` : item.jp}</div>
+          <div class="quiz-reading">${item.jp} [${item.roma}]</div>
+          <div class="quiz-type">${TYPE_LABELS[item.type] || item.type}</div>
+        </div>
+        <div class="quiz-choices" id="quizChoices">${choicesHtml}</div>
+        <div id="quizFeedback"></div>
+      </div>`;
+      }
+
+      function escapeQ(s) {
+        return s.replace(/'/g, "\\'");
+      }
+
+      function answerQuiz(chosen, correct) {
+        if (quizAnswered) return;
+        quizAnswered = true;
+        const isCorrect = chosen === correct;
+        if (isCorrect) quizScore++;
+
+        // Update spaced repetition stats
+        try {
+          const item = quizItems[quizIndex];
+          const entry = srData[item.id] || { wrong: 0, correct: 0 };
+          if (isCorrect) entry.correct += 1;
+          else entry.wrong += 1;
+          srData[item.id] = entry;
+          saveSpacedRepetitionData();
+        } catch (e) {
+          // ignore
+        }
+
+        // Highlight
+        document.querySelectorAll(".choice-btn").forEach((btn) => {
+          btn.disabled = true;
+          if (btn.textContent === correct) btn.classList.add("correct");
+          else if (btn.textContent === chosen && !isCorrect)
+            btn.classList.add("wrong");
+        });
+
+        const fb = document.getElementById("quizFeedback");
+        fb.innerHTML = isCorrect
+          ? `<div class="quiz-feedback correct"><span class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>Benar! <strong>${correct}</strong></div>`
+          : `<div class="quiz-feedback wrong"><span class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>Salah. Jawaban: <strong>${correct}</strong></div>`;
+        fb.innerHTML += `<button class="btn btn-ghost quiz-next" onclick="nextQuiz()">${quizIndex + 1 < quizItems.length ? "Soal Berikutnya →" : "Lihat Skor"}</button>`;
+      }
+
+      function nextQuiz() {
+        quizIndex++;
+        quizAnswered = false;
+        renderContent();
+      }
+
+      function renderQuizScore() {
+        const pct = Math.round((quizScore / quizItems.length) * 100);
+        let msg, scoreIcon;
+        if (pct >= 90) {
+          msg = "Luar biasa! Kamu hebat!";
+          scoreIcon = `<span class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l1.5-1.5 1.5 1.5 1.5-1.5L10 11v7H4v-7z"/><path d="M20 11l-1.5-1.5-1.5 1.5-1.5-1.5L14 11v7h6v-7z"/><path d="M4 11h16"/></svg></span>`;
+        } else if (pct >= 70) {
+          msg = "Bagus! Terus berlatih!";
+          scoreIcon = `<span class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-6 4.5L18 21l-6-4-6 4 2-7.5L2 9h7l3-7z"/></svg></span>`;
+        } else if (pct >= 50) {
+          msg = "Lumayan! Jangan menyerah!";
+          scoreIcon = `<span class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M7 7l-3 5 3 5"/><path d="M17 7l3 5-3 5"/></svg></span>`;
+        } else {
+          msg = "Ayo belajar lagi, pasti bisa!";
+          scoreIcon = `<span class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"/><path d="M4 7h16"/><path d="M4 19h16"/></svg></span>`;
+        }
+
+        return `<div class="quiz-wrap fade-in">
+        <div class="quiz-score">
+          <div style="font-size:48px">${scoreIcon}</div>
+          <div class="score-label">Skor Akhir</div>
+          <div class="score-big">${quizScore}<span style="font-size:32px;color:var(--text3)">/${quizItems.length}</span></div>
+          <div style="font-size:24px;font-weight:600;color:${pct >= 70 ? "var(--accent3)" : "var(--accent)"}">${pct}%</div>
+          <div class="score-msg">${msg}</div>
+          <div style="margin-top:10px;font-size:13px;color:var(--text3)">Spaced Repetition: ${
+            Object.keys(srData).filter((k) => {
+              const e = srData[k];
+              return e && (e.wrong > 0 || e.correct > 0);
+            }).length
+          } kata tercatat</div>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+            <button class="btn btn-primary" onclick="startQuiz()"><span class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 5l-7 7 7 7"/></svg></span> Ulangi Kuis</button>
+            <button class="btn btn-ghost" onclick="quizItems=[];renderContent()"><span class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15H4a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6V4a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9H20a2 2 0 1 1 0 4h-.09A1.65 1.65 0 0 0 18.85 15z"/></svg></span> Ubah Pengaturan</button>
+          </div>
+        </div>
+      </div>`;
+      }
+
+      // ============================================================
+      // SIDEBAR MOBILE
+      // ============================================================
+      function openSidebar() {
+        document.getElementById("sidebar").classList.add("open");
+        document.getElementById("overlay").classList.add("show");
+      }
+      function closeSidebar() {
+        document.getElementById("sidebar").classList.remove("open");
+        document.getElementById("overlay").classList.remove("show");
+      }
+
+      // ============================================================
+      // START
+      // ============================================================
+      init();
+    </script>
+  </body>
+</html>
